@@ -4,14 +4,12 @@ import os
 import uuid
 from collections import Counter
 from datetime import datetime, timezone
-from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import StreamingResponse
 from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
@@ -393,14 +391,3 @@ async def stream_chat(payload: StreamRequest) -> StreamingResponse:
 
     return StreamingResponse(token_generator(), media_type="text/event-stream")
 
-
-# ===================== Optional Built Frontend Hosting =====================
-FRONTEND_DIST = Path(__file__).parent / "frontend" / "dist"
-if FRONTEND_DIST.exists() and (FRONTEND_DIST / "index.html").exists():
-    assets_dir = FRONTEND_DIST / "assets"
-    if assets_dir.exists():
-        app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
-
-    @app.get("/", include_in_schema=False)
-    async def serve_frontend() -> FileResponse:
-        return FileResponse(FRONTEND_DIST / "index.html")

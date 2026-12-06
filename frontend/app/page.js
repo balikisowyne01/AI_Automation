@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useEffect, useState } from "react";
 import {
   Activity,
@@ -12,13 +14,13 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { api } from "./api";
-import { OverviewPanel } from "./components/OverviewPanel";
-import { TriagePanel } from "./components/TriagePanel";
-import { PolicyRagPanel } from "./components/PolicyRagPanel";
-import { AgentPanel } from "./components/AgentPanel";
-import { PdfRagPanel } from "./components/PdfRagPanel";
-import { StreamChatPanel } from "./components/StreamChatPanel";
+import { api } from "../lib/api";
+import { OverviewPanel } from "../components/OverviewPanel";
+import { TriagePanel } from "../components/TriagePanel";
+import { PolicyRagPanel } from "../components/PolicyRagPanel";
+import { AgentPanel } from "../components/AgentPanel";
+import { PdfRagPanel } from "../components/PdfRagPanel";
+import { StreamChatPanel } from "../components/StreamChatPanel";
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview & Analytics", icon: Activity },
@@ -29,18 +31,22 @@ const NAV_ITEMS = [
   { id: "stream", label: "Streaming Studio", icon: Radio },
 ];
 
-export default function App() {
+export default function HomePage() {
   const [activeTab, setActiveTab] = useState("overview");
-  const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem("ai-workbench-theme");
-    return saved === "light" || saved === "dark" ? saved : "dark";
-  });
+  const [theme, setTheme] = useState("dark");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [status, setStatus] = useState(null);
   const [analytics, setAnalytics] = useState(null);
   const [loadingMeta, setLoadingMeta] = useState(true);
   const [metaError, setMetaError] = useState("");
+
+  useEffect(() => {
+    const saved = localStorage.getItem("ai-workbench-theme");
+    if (saved === "light" || saved === "dark") {
+      setTheme(saved);
+    }
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -93,7 +99,7 @@ export default function App() {
           </div>
           <div>
             <div className="brand-title">AI Automation</div>
-            <div className="brand-sub">Support Workbench v2</div>
+            <div className="brand-sub">Next.js Support Suite</div>
           </div>
         </div>
 

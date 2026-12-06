@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import {
   AlertTriangle,
@@ -9,7 +11,7 @@ import {
   ShieldAlert,
   Sparkles,
 } from "lucide-react";
-import { api } from "../api";
+import { api } from "../lib/api";
 
 export function TriagePanel({ onTriageComplete }) {
   const [mode, setMode] = useState("single");

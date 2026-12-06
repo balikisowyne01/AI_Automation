@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import {
   AlertTriangle,
@@ -7,7 +9,7 @@ import {
   Send,
   Trash2,
 } from "lucide-react";
-import { api } from "../api";
+import { api } from "../lib/api";
 
 export function PolicyRagPanel({ onKnowledgeChange }) {
   const [question, setQuestion] = useState("");

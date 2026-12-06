@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
@@ -7,7 +9,7 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
-import { api } from "../api";
+import { api } from "../lib/api";
 
 export function PdfRagPanel() {
   const fileInputRef = useRef(null);
@@ -242,9 +244,7 @@ export function PdfRagPanel() {
           {loadingDocs ? (
             <p className="card-subtitle">Loading indexed documents...</p>
           ) : documents.length === 0 ? (
-            <p className="card-subtitle">
-              No PDF documents indexed yet.
-            </p>
+            <p className="card-subtitle">No PDF documents indexed yet.</p>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
               {documents.map((doc) => (

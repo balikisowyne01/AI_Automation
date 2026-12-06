@@ -1,6 +1,8 @@
+"use client";
+
 import { useRef, useState } from "react";
 import { AlertTriangle, Check, Copy, Radio, Square, Send } from "lucide-react";
-import { api } from "../api";
+import { api } from "../lib/api";
 
 export function StreamChatPanel() {
   const [prompt, setPrompt] = useState("");

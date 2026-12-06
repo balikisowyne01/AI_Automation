@@ -1,6 +1,8 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { AlertTriangle, Bot, Send, Trash2, Wrench } from "lucide-react";
-import { api } from "../api";
+import { api } from "../lib/api";
 
 export function AgentPanel({ onAgentTurn }) {
   const [question, setQuestion] = useState("");
