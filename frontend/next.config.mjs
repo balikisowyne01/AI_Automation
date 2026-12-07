@@ -1,20 +1,31 @@
 /** @type {import('next').NextConfig} */
-const backendUrl = (
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000"
-).replace(/\/$/, "");
+const externalBackend = (process.env.FASTAPI_BACKEND_URL || "").replace(
+  /\/$/,
+  ""
+);
 
 const nextConfig = {
+  serverExternalPackages: ["pg"],
   async rewrites() {
-    return [
-      {
-        source: "/api/:path*",
-        destination: `${backendUrl}/api/:path*`,
-      },
-      {
-        source: "/health",
-        destination: `${backendUrl}/health`,
-      },
-    ];
+    // Only proxy to an external FastAPI backend when explicitly configured with a non-private URL.
+    // Otherwise Next.js App Router API routes (/app/api/v1/*) handle all backend endpoints natively on Vercel & locally.
+    if (
+      externalBackend &&
+      !externalBackend.includes("127.0.0.1") &&
+      !externalBackend.includes("localhost")
+    ) {
+      return [
+        {
+          source: "/api/:path*",
+          destination: `${externalBackend}/api/:path*`,
+        },
+        {
+          source: "/health",
+          destination: `${externalBackend}/health`,
+        },
+      ];
+    }
+    return [];
   },
 };
 

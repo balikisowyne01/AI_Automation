@@ -123,7 +123,7 @@ export default function HomePage() {
         <div className="sidebar-footer">
           <div className="status-box">
             <div className="status-row">
-              <span>FastAPI Backend</span>
+              <span>Backend API</span>
               <span className={`dot ${status ? "ok" : "err"}`} />
             </div>
             <div className="status-row">

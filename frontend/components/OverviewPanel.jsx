@@ -75,8 +75,20 @@ export function OverviewPanel({
         <div className="alert alert-danger">
           <AlertTriangle size={18} />
           <div>
-            <strong>Backend unreachable:</strong> {error}. Start the FastAPI server with{" "}
-            <code className="mono">uvicorn api:app --reload</code>.
+            <strong>API Error:</strong> {error}
+          </div>
+        </div>
+      )}
+
+      {!error && status && !status.gemini_configured && (
+        <div className="alert alert-warning">
+          <AlertTriangle size={18} />
+          <div>
+            <strong>Gemini API key not configured yet:</strong> Add{" "}
+            <code className="mono">GEMINI_API_KEY</code> in Vercel Project
+            Settings &rarr; Environment Variables (or your local{" "}
+            <code className="mono">.env.local</code>) to enable live AI
+            responses.
           </div>
         </div>
       )}
