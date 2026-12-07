@@ -123,8 +123,12 @@ export default function HomePage() {
         <div className="sidebar-footer">
           <div className="status-box">
             <div className="status-row">
-              <span>Backend API</span>
-              <span className={`dot ${status ? "ok" : "err"}`} />
+              <span>FastAPI Backend</span>
+              <span
+                className={`dot ${
+                  status ? "ok" : loadingMeta ? "warn" : "err"
+                }`}
+              />
             </div>
             <div className="status-row">
               <span>Gemini API Key</span>
@@ -176,10 +180,24 @@ export default function HomePage() {
 
           <div className="topbar-actions">
             <span
-              className={`badge ${status ? "badge-success" : "badge-danger"}`}
+              className={`badge ${
+                status
+                  ? "badge-success"
+                  : loadingMeta
+                  ? "badge-warning"
+                  : "badge-danger"
+              }`}
             >
-              <span className={`dot ${status ? "ok" : "err"}`} />
-              {status ? "API Connected" : "API Offline"}
+              <span
+                className={`dot ${
+                  status ? "ok" : loadingMeta ? "warn" : "err"
+                }`}
+              />
+              {status
+                ? "API Connected"
+                : loadingMeta
+                ? "Connecting to Render..."
+                : "API Offline"}
             </span>
 
             <button
