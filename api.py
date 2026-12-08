@@ -155,6 +155,19 @@ def _record_triage(payload: TriageRequest, analysis: TicketAnalysis) -> TriageRe
 
 
 # ===================== System & Health =====================
+@app.get("/", tags=["System"])
+async def root() -> dict:
+    return {
+        "service": app.title,
+        "version": app.version,
+        "status": "online",
+        "docs": "/docs",
+        "health": "/health",
+        "status_endpoint": "/api/v1/status",
+        "frontend": "https://cortex-desk-sand.vercel.app/",
+    }
+
+
 @app.get("/health", tags=["System"])
 async def health_check() -> dict[str, str]:
     return {"status": "ok"}
